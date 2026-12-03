@@ -10,6 +10,17 @@ This repository is my personal React portfolio for CS 344 / CIT 336 Project 3.
 
 3. Theme switcher (dark, light, sunset), top-right of the navbar. Dark is what I actually use, but graders reading on a bright laptop screen, or anyone with light sensitivity, need a way to make the site readable without leaving the page. Sunset exists because it makes certain elements more dramatic, no deeper reason than that. Top-right is the conventional spot for personalization controls on the web (Google, GitHub, most SaaS apps put it there), so it's discoverable without getting in the way of the main nav links in the center. Built with React state, `localStorage` persistence, and CSS custom properties (`:root[data-theme="..."]`).
 
+## Portfolio Refresh (post-graduation)
+
+- Hero rebuilt as a two-column intro: a typed role line, a short pitch, quick facts, and a terminal card (`whoami`, `cat ~/now.txt`, ...) that types itself out. Typing animations turn off under `prefers-reduced-motion`.
+- About opens with a row of values (FOSS, Right to Repair, local-first, shipping in public).
+- Skills now reflect the stack the projects actually use: C++, Rust, Python/FastAPI, React, Cloudflare Workers/D1/R2, local voice/LLM pipelines, D3.
+- Projects get status badges (Active / Beta / Alpha / In Progress) instead of bracketed text, and Intentioned is featured full-width as the flagship.
+- Experience is a timeline, with the BS as a milestone.
+- Contact uses SVG icons instead of emoji.
+- Sections fade in on scroll with CSS scroll-driven animations; browsers without support just show everything.
+- Fixes: the Space Grotesk font is now actually loaded, the mobile menu and background glows follow the active theme.
+
 ## Additional Interactivity
 
 - Animated interactive cards for Skills/Projects/Pride sections.

@@ -2,24 +2,49 @@ import React from 'react';
 import SectionHeader from './SectionHeader';
 import Button from './Button';
 
+const icons = {
+  email: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 5h18v14H3z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+    </svg>
+  ),
+  linkedin: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.76-2.06 4.02 0 4.76 2.65 4.76 6.08v6.48h-4v-5.75c0-1.37-.03-3.14-1.91-3.14-1.92 0-2.21 1.5-2.21 3.04v5.85h-4z"
+      />
+    </svg>
+  ),
+  github: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"
+      />
+    </svg>
+  ),
+};
+
 const contactLinks = [
   {
     label: 'Email',
     href: 'mailto:akotler@intentioned.tech',
     display: 'akotler@intentioned.tech',
-    icon: '\u2709',
+    icon: icons.email,
   },
   {
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/kojesko',
     display: 'linkedin.com/in/kojesko',
-    icon: '\u{1F517}',
+    icon: icons.linkedin,
   },
   {
     label: 'GitHub',
     href: 'https://github.com/KoJesko',
     display: 'github.com/KoJesko',
-    icon: '\u{1F4BB}',
+    icon: icons.github,
   },
 ];
 
@@ -28,12 +53,16 @@ function Contact() {
     <section id="contact" className="section contact">
       <div className="container">
         <SectionHeader title="Contact" subtitle="Let's connect" />
+        <p className="contact-intro">
+          Working on something open-source, local-first, or just a little unusual? I'd like to
+          hear about it.
+        </p>
         <div className="contact-grid">
           {contactLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="contact-card"
+              className="contact-card reveal"
               target="_blank"
               rel="noopener noreferrer"
             >
