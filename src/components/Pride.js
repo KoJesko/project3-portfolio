@@ -36,7 +36,7 @@ function Pride() {
         <SectionHeader title="The Trophies" subtitle="Points of Pride" />
         <div className="pride-grid">
           {trophies.map((trophy) => (
-            <Card key={trophy.title} title={trophy.title} className="interactive-card trophy-card">
+            <Card key={trophy.title} title={trophy.title} className="interactive-card trophy-card reveal">
               <p>{trophy.description}</p>
               <p className="hover-note">{trophy.easterNote}</p>
             </Card>

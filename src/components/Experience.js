@@ -1,11 +1,10 @@
 import React from 'react';
 import SectionHeader from './SectionHeader';
-import Card from './Card';
 
 const roles = [
   {
     title: 'Graduate Student Assistant',
-    org: "Pace University, Seidenberg School of CS & IS",
+    org: 'Pace University, Seidenberg School of CS & IS',
     dates: 'Aug 2026 – Present',
   },
   {
@@ -14,6 +13,12 @@ const roles = [
     dates: 'Jul 2026 – Present',
     description: 'Onboarding students onto the intentioned.tech project.',
   },
+  {
+    title: 'BS in Computer Science',
+    org: 'Pace University · magna cum laude',
+    dates: 'May 2026',
+    milestone: true,
+  },
 ];
 
 function Experience() {
@@ -21,18 +26,22 @@ function Experience() {
     <section id="experience" className="section experience">
       <div className="container">
         <SectionHeader title="Experience" subtitle="Where I Work" />
-        <div className="pride-grid">
+        <ol className="timeline">
           {roles.map((role) => (
-            <Card
+            <li
               key={role.title}
-              title={role.title}
-              subtitle={`${role.org} · ${role.dates}`}
-              className="interactive-card"
+              className={`timeline-item reveal ${role.milestone ? 'milestone' : ''}`}
             >
-              {role.description && <p>{role.description}</p>}
-            </Card>
+              <span className="timeline-marker" aria-hidden="true" />
+              <div className="timeline-card">
+                <span className="timeline-dates">{role.dates}</span>
+                <h3>{role.title}</h3>
+                <p className="timeline-org">{role.org}</p>
+                {role.description && <p className="timeline-desc">{role.description}</p>}
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

@@ -4,18 +4,43 @@ import Card from './Card';
 
 const skillCategories = [
   {
-    title: 'Operating Systems & Environments',
-    tags: ['Linux', 'Windows', 'Systems'],
-    items: ['Advanced Linux configuration and system administration (CachyOS, Ubuntu)', 'Windows 11'],
+    title: 'Languages',
+    tags: ['Coding', 'Systems'],
+    items: ['C++ (game telemetry plugins)', 'Rust (background clients)', 'Python (FastAPI backends)', 'JavaScript / React', 'Java', 'PHP'],
   },
   {
-    title: 'Programming & Logic',
-    tags: ['Python', 'Java', 'PHP', 'Coding'],
-    items: ['Python', 'Java', 'PHP'],
+    title: 'Web, Cloud & Backend',
+    tags: ['Web', 'Cloud', 'Coding'],
+    items: [
+      'React front ends',
+      'Cloudflare Workers, D1, and R2',
+      'FastAPI services',
+      'Discord bots as product interfaces',
+      'Server-side validation and anti-cheat checks',
+    ],
+  },
+  {
+    title: 'AI, Voice & Data Viz',
+    tags: ['AI', 'Web', 'Coding'],
+    items: [
+      'Local speech-to-text, LLM, and text-to-speech pipelines',
+      'Running models on consumer GPUs',
+      'D3 and map projections',
+      'Session scoring and analytics',
+    ],
+  },
+  {
+    title: 'Operating Systems & Environments',
+    tags: ['Linux', 'Systems'],
+    items: [
+      'Advanced Linux configuration and system administration (CachyOS, Ubuntu)',
+      'VR on Linux with WiVRn, no SteamVR',
+      'Windows 11',
+    ],
   },
   {
     title: 'Hardware Architecture',
-    tags: ['Hardware', 'PC Build', 'Diagnostics'],
+    tags: ['Hardware', 'Systems'],
     items: [
       'Custom PC assembly and configuration',
       'AMD Ryzen 7 9700X, RTX 5070 Ti, Samsung 990 Evo Plus SSDs',
@@ -24,12 +49,12 @@ const skillCategories = [
   },
   {
     title: 'Logistics & Spatial Planning',
-    tags: ['Logistics', 'Planning', 'Traffic'],
+    tags: ['Planning'],
     items: ['Traffic pattern analysis', 'Civil road design intuition', 'Logistics management'],
   },
   {
     title: 'Audio/Visual Configuration',
-    tags: ['Audio', 'Visual', 'Integration'],
+    tags: ['Hardware', 'Audio'],
     items: [
       'Complex hardware setups',
       'Quadraphonic audio routing',
@@ -80,7 +105,7 @@ function Skills() {
           <input
             className="filter-input"
             type="search"
-            placeholder="Search skills (Linux, Java, hardware...)"
+            placeholder="Search skills (Rust, Cloudflare, Linux...)"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -99,7 +124,7 @@ function Skills() {
         </div>
         <div className="skills-grid">
           {visibleSkills.map((category) => (
-            <Card key={category.title} title={category.title} className="interactive-card">
+            <Card key={category.title} title={category.title} className="interactive-card reveal">
               <ul className="skill-list">
                 {category.items.map((item) => (
                   <li key={item}>{item}</li>

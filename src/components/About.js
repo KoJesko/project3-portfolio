@@ -24,6 +24,13 @@ const aboutPanels = [
   },
 ];
 
+const values = [
+  { label: 'FOSS first', detail: 'If I can read the source, I can trust it. Or fix it.' },
+  { label: 'Right to Repair', detail: 'I own my hardware, so I open it up.' },
+  { label: 'Local by default', detail: 'Intentioned runs its models on your own GPU, not someone else\'s cloud.' },
+  { label: 'Ship it', detail: 'Alpha, beta, in progress: it goes out the door and gets better in public.' },
+];
+
 function About() {
   const [openIndex, setOpenIndex] = useState(0);
 
@@ -35,7 +42,15 @@ function About() {
     <section id="about" className="section about">
       <div className="container">
         <SectionHeader title="About Me" subtitle="The Unfiltered Version" />
-        <div className="accordion" role="presentation">
+        <div className="values-row reveal">
+          {values.map((value) => (
+            <div key={value.label} className="value-pill">
+              <strong>{value.label}</strong>
+              <span>{value.detail}</span>
+            </div>
+          ))}
+        </div>
+        <div className="accordion reveal" role="presentation">
           {aboutPanels.map((panel, index) => {
             const isOpen = openIndex === index;
 

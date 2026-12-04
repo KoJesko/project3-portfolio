@@ -31,7 +31,10 @@ function Footer() {
       onMouseLeave={() => { idleTimer.current = setTimeout(() => setHidden(true), 2000); }}
     >
       <div className="container">
-        <p>&copy; {new Date().getFullYear()} Ari Kotler. Built with React.</p>
+        <p>
+          &copy; {new Date().getFullYear()} Ari Kotler (KoJesko). Built with React. Source
+          {' '}<a href="https://github.com/KoJesko/project3-portfolio" target="_blank" rel="noopener noreferrer">on GitHub</a>.
+        </p>
         <a className="footer-top" href="#hero">Back to top</a>
       </div>
     </footer>
