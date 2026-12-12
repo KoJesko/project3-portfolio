@@ -26,6 +26,10 @@ function summarizeReadme(markdown) {
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/<[^>]+>/g, '')
+    // One pass of the strippers above can leave a tag behind (e.g. "<scr<b>ipt>"
+    // collapses to "<script>"), so drop any stray angle brackets outright; the
+    // blurb is plain text and never needs them.
+    .replace(/[<>]/g, '')
     .split('\n')
     .filter((line) => !/^\s*#/.test(line))
     .map((line) => line.replace(/^\s*(?:[>*\-+]+|\d+\.)\s*/, '').trim())
