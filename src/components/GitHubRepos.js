@@ -4,6 +4,16 @@ import Card from './Card';
 import Button from './Button';
 
 const README_SUMMARY_LENGTH = 300;
+
+/**
+ * Drops HTML tags and comments from README text and decodes entities, keeping
+ * only the text. Uses the browser's own parser rather than regexes: a regex
+ * pass can be tricked ("<scr<b>ipt>" collapses into "<script>"), the parser
+ * can't. DOMParser documents are inert, so nothing in them runs or loads.
+ */
+function htmlToText(markup) {
+  return new DOMParser().parseFromString(markup, 'text/html').body.textContent || '';
+}
 const REPO_LIMIT = 300;
 // Public repos that never shipped and shouldn't appear on the portfolio.
 const HIDDEN_REPOS = new Set(['pointstreak-discord-bot', 'pointstreak-bot']);
@@ -19,17 +29,10 @@ const HIDDEN_REPOS = new Set(['pointstreak-discord-bot', 'pointstreak-bot']);
  * @param {string} markdown - Raw README contents.
  * @returns {string} Plain text, at most README_SUMMARY_LENGTH characters.
  */
-function summarizeReadme(markdown) {
-  const text = markdown
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/```[\s\S]*?```/g, '')
+export function summarizeReadme(markdown) {
+  const text = htmlToText(markdown.replace(/```[\s\S]*?```/g, ''))
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>]+>/g, '')
-    // One pass of the strippers above can leave a tag behind (e.g. "<scr<b>ipt>"
-    // collapses to "<script>"), so drop any stray angle brackets outright; the
-    // blurb is plain text and never needs them.
-    .replace(/[<>]/g, '')
     .split('\n')
     .filter((line) => !/^\s*#/.test(line))
     .map((line) => line.replace(/^\s*(?:[>*\-+]+|\d+\.)\s*/, '').trim())
