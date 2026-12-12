@@ -26,6 +26,30 @@ describe('mdToHtml', () => {
     expect(html).not.toContain('" onerror="');
   });
 
+  // Regression: the link pass used to run over a generated <img> tag, so a "["
+  // in alt text spliced <a href="..."> into the tag and the URL became attributes.
+  test.each([
+    '![x [y](z) w](https://e.com/x/onerror=location=name//)',
+    '![a [b](https://e.com/x/onerror=location=name//)](z)',
+  ])('generated tags cannot be spliced into each other: %s', (md) => {
+    const box = document.createElement('div');
+    box.innerHTML = mdToHtml(md);
+    for (const el of box.querySelectorAll('*')) {
+      const names = [...el.attributes].map((a) => a.name);
+      expect(names.filter((n) => n.startsWith('on'))).toEqual([]);
+      expect(names.every((n) => ['src', 'alt', 'title', 'loading', 'href', 'target', 'rel'].includes(n))).toBe(true);
+    }
+  });
+
+  test('keeps badge links, URL underscores and emphasis in link text working', () => {
+    const box = document.createElement('div');
+    box.innerHTML = mdToHtml('[![CI](https://img.example/a_b_c.svg)](https://ci.example/x_y_z) and [**bold** link](/p)');
+    const [badge, bold] = box.querySelectorAll('a');
+    expect(badge.getAttribute('href')).toBe('https://ci.example/x_y_z');
+    expect(badge.querySelector('img').getAttribute('src')).toBe('https://img.example/a_b_c.svg');
+    expect(bold.querySelector('strong').textContent).toBe('bold');
+  });
+
   test('renders common Markdown', () => {
     const html = mdToHtml('## Head\n\n**b** and `code`\n\n- one\n- two');
     expect(html).toContain('<h2>Head</h2>');

@@ -8,8 +8,8 @@
    indented code blocks, ordered/unordered lists, blockquotes, horizontal
    rules, simple GFM tables, and paragraphs.
    ========================================================================== */
-// Private-use-area sentinels used to shield inline code spans from the other
-// inline transforms. They never appear in real prose, so there is no risk of
+// Private-use-area sentinels that stand in for generated HTML (code spans,
+// images, links) while the other inline transforms run. They never appear in real prose, so there is no risk of
 // colliding with ordinary text (e.g. a bare number like "in 5 minutes").
 var SENT_L = '\uE000';
 var SENT_R = '\uE001';
@@ -32,38 +32,58 @@ function safeUrl(url) {
   return '#';
 }
 
-function inline(text) {
-  // Protect inline code spans first.
-  const codes = [];
-  text = text.replace(/`([^`]+)`/g, function (_, c) {
-    codes.push('<code>' + c + '</code>');
-    return SENT_L + (codes.length - 1) + SENT_R;
-  });
-
-  // Images: ![alt](url)
-  text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g,
-    function (_, alt, url, title) {
-      const t = title ? ' title="' + title + '"' : '';
-      return '<img src="' + safeUrl(url) + '" alt="' + alt + '"' + t + ' loading="lazy">';
-    });
-
-  // Links: [text](url)
-  text = text.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g,
-    function (_, label, url, title) {
-      const t = title ? ' title="' + title + '"' : '';
-      const ext = /^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : '';
-      return '<a href="' + safeUrl(url) + '"' + t + ext + '>' + label + '</a>';
-    });
-
-  // Bold, italic, strikethrough.
+function emphasis(text) {
   text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   text = text.replace(/__([^_]+)__/g, '<strong>$1</strong>');
   text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
   text = text.replace(/(^|[^_])_([^_\n]+)_/g, '$1<em>$2</em>');
   text = text.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+  return text;
+}
 
-  // Restore code spans.
-  text = text.replace(RESTORE_RE, function (_, i) { return codes[+i]; });
+function inline(text) {
+  // Every piece of HTML this function generates is swapped for a placeholder
+  // as soon as it's made, so no later regex pass can run over it. Without this,
+  // the link pass could match a "[" inside an image's alt text and splice an
+  // <a href="..."> into the <img> tag, letting the URL become attributes such
+  // as onerror=. Placeholders are restored, innermost last, at the very end.
+  const tokens = [];
+  const stash = (html) => {
+    tokens.push(html);
+    return SENT_L + (tokens.length - 1) + SENT_R;
+  };
+
+  // Inline code spans: their contents get no other formatting.
+  text = text.replace(/`([^`]+)`/g, function (_, c) {
+    return stash('<code>' + c + '</code>');
+  });
+
+  // Images: ![alt](url "title")
+  text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g,
+    function (_, alt, url, title) {
+      const t = title ? ' title="' + title + '"' : '';
+      return stash('<img src="' + safeUrl(url) + '" alt="' + alt + '"' + t + ' loading="lazy">');
+    });
+
+  // Links: [text](url "title"). The label may hold image/code placeholders,
+  // which is how [![badge](img)](link) works; it is emphasised before stashing.
+  text = text.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g,
+    function (_, label, url, title) {
+      const t = title ? ' title="' + title + '"' : '';
+      const ext = /^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return stash('<a href="' + safeUrl(url) + '"' + t + ext + '>' + emphasis(label) + '</a>');
+    });
+
+  text = emphasis(text);
+
+  // Restore placeholders. A link token can contain an image or code token, so
+  // repeat until none are left; each token only refers to earlier ones, so
+  // this always terminates.
+  let prev;
+  do {
+    prev = text;
+    text = text.replace(RESTORE_RE, function (_, i) { return tokens[+i]; });
+  } while (text !== prev);
   return text;
 }
 
