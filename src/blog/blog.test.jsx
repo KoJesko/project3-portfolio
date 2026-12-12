@@ -4,7 +4,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { mdToHtml } from './markdown';
 import { buildFeed } from './feed';
-import { buildMarkdown, parsePost, postMatches, publishedPosts, sortPosts, upsertManifest } from './posts';
+import { buildMarkdown, legacyPostRedirect, parsePost, postMatches, publishedPosts, sortPosts, upsertManifest } from './posts';
 import Blog from './Blog';
 
 const manifest = JSON.parse(readFileSync('public/posts/index.json', 'utf8'));
@@ -149,6 +149,14 @@ describe('post format', () => {
     expect(postMatches(post, 'privacy')).toBe(true);
     expect(postMatches(post, 'kill switch', 'the operator holds the kill switch')).toBe(true);
     expect(postMatches(post, 'nothing')).toBe(false);
+  });
+
+  test('Intentioned-style post links map to /blog paths', () => {
+    expect(legacyPostRedirect('/post.html', '?slug=pause')).toBe('/blog/pause');
+    expect(legacyPostRedirect('/post', '?slug=a%20b')).toBe('/blog/a%20b');
+    expect(legacyPostRedirect('/post.html', '')).toBe('/blog');
+    expect(legacyPostRedirect('/blog/pause', '')).toBeNull();
+    expect(legacyPostRedirect('/', '?slug=x')).toBeNull();
   });
 
   test('every manifest entry has its Markdown file', () => {

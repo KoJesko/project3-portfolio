@@ -12,6 +12,17 @@ export const MANIFEST_URL = `${POSTS_URL}/index.json`;
 
 const FRONT_MATTER_RE = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 
+/**
+ * Posts copied from the Intentioned blog link to each other as
+ * /post.html?slug=<slug> (Cloudflare Pages may first strip that to /post).
+ * Returns the matching /blog path for such a URL, or null for anything else.
+ */
+export function legacyPostRedirect(path, search) {
+  if (path !== '/post.html' && path !== '/post') return null;
+  const slug = new URLSearchParams(search).get('slug');
+  return slug ? `/blog/${encodeURIComponent(slug)}` : '/blog';
+}
+
 /** Accepts either a bare array or `{ posts: [...] }`, like the Intentioned blog. */
 export function manifestPosts(data) {
   return Array.isArray(data) ? data : (data && data.posts) || [];

@@ -1,5 +1,45 @@
 [
   {
+    "slug": "you-can-comply",
+    "title": "\"You Can Comply\"",
+    "description": "I wanted to talk to the senator behind New York's AI companion law. I got thirty minutes with her staff.",
+    "date": "2026-11-16",
+    "author": "Ari Kotler",
+    "tags": [
+      "compliance",
+      "law",
+      "child safety"
+    ],
+    "readingTime": "7 min read"
+  },
+  {
+    "slug": "restarting-development",
+    "title": "We're Restarting Development",
+    "description": "Intentioned.tech is back in active development. Here is what that does and does not mean.",
+    "date": "2026-11-16",
+    "author": "Ari Kotler",
+    "tags": [
+      "business",
+      "safety",
+      "privacy"
+    ],
+    "readingTime": "2 min read",
+    "pinned": true
+  },
+  {
+    "slug": "pause",
+    "title": "We're Pausing Development: Here's Why",
+    "description": "Read this for Important Information Regarding Intentioned.tech",
+    "date": "2026-09-15",
+    "author": "Ari Kotler",
+    "tags": [
+      "privacy",
+      "safety",
+      "business"
+    ],
+    "readingTime": "3 min read"
+  },
+  {
     "slug": "the-definitions-caught-the-wrong-product-how-compliance-killed-the-master-every-",
     "title": "The Definitions Caught the Wrong Product: How Compliance Killed the \"Master Every Conversation\" Dream",
     "description": "We spent a day reading statutes instead of writing code. Here is what we found, and why we think the definitions are aimed at something we are not.",
