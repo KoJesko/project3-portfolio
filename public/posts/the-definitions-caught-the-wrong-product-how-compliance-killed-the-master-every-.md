@@ -1,7 +1,7 @@
 ---
 title: "The Definitions Caught the Wrong Product: How Compliance Killed the \"Master Every Conversation\" Dream"
 date: 2026-08-28
-author: "Ari Kotler"
+author: "Ported from Intentioned.tech"
 description: "We spent a day reading statutes instead of writing code. Here is what we found, and why we think the definitions are aimed at something we are not."
 tags: ["compliance", "child safety", "law"]
 cover: "https://i.imgur.com/47ji1ng.png"

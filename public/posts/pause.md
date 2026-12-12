@@ -1,7 +1,7 @@
 ---
 title: "We're Pausing Development: Here's Why"
 date: 2026-09-15
-author: "Ari Kotler"
+author: "Ported from Intentioned.tech"
 description: "Read this for Important Information Regarding Intentioned.tech"
 tags: ["privacy", "safety", "business"]
 pinned: false

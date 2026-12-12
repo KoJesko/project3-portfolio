@@ -1,7 +1,7 @@
 ---
 title: "Notices Regarding Unsubscribing from our Email List from Our Website and a Missing AI Disclaimer"
 date: 2026-07-01
-author: "Ari Kotler"
+author: "Ported from Intentioned.tech"
 description: "We are aware of certain issues on the landing site which should be fixed soon"
 tags: ["product", "clarification", "announcement"]
 pinned: false

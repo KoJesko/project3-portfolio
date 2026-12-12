@@ -1,7 +1,7 @@
 ---
 title: "We're Restarting Development"
 date: 2026-11-16
-author: "Ari Kotler"
+author: "Ported from Intentioned.tech"
 description: "Intentioned.tech is back in active development. Here is what that does and does not mean."
 tags: ["business", "safety", "privacy"]
 pinned: true

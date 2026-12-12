@@ -1,7 +1,7 @@
 ---
 title: "\"You Can Comply\""
 date: 2026-11-16
-author: "Ari Kotler"
+author: "Ported from Intentioned.tech"
 description: "I wanted to talk to the senator behind New York's AI companion law. I got thirty minutes with her staff."
 tags: ["compliance", "law", "child safety"]
 pinned: false
