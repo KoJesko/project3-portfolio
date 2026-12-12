@@ -194,12 +194,14 @@ export function mdToHtml(md) {
 // Blockquote contents were already escaped once; un-escape so the nested
 // render doesn't double-escape entities.
 function unescapeForNested(s) {
+  // &amp; goes last: decoding it first would turn an escaped "&amp;lt;"
+  // (the author literally typed "&lt;") into "<" on the next step.
   return s
-    .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
 }
 
 function splitRow(line) {

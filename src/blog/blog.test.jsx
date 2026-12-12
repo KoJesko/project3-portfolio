@@ -104,6 +104,15 @@ describe('mdToHtml', () => {
     expect(bold.querySelector('strong').textContent).toBe('bold');
   });
 
+  test('blockquotes show entity text exactly as typed, like paragraphs do', () => {
+    const box = document.createElement('div');
+    box.innerHTML = mdToHtml('&lt;b&gt; &amp; <i>\n\n> &lt;b&gt; &amp; <i>');
+    const [p, quote] = [box.querySelector('p'), box.querySelector('blockquote')];
+    expect(p.textContent).toBe('&lt;b&gt; &amp; <i>');
+    expect(quote.textContent).toBe('&lt;b&gt; &amp; <i>');
+    expect(quote.querySelector('b, i')).toBeNull();
+  });
+
   test('renders common Markdown', () => {
     const html = mdToHtml('## Head\n\n**b** and `code`\n\n- one\n- two');
     expect(html).toContain('<h2>Head</h2>');
