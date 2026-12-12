@@ -1,7 +1,7 @@
 ---
 title: "Welcome to the Intentioned.tech Blog"
 date: 2026-06-17
-author: "Ari Kotler"
+author: "Ported from Intentioned.tech"
 description: "Why we're starting a blog, and what we'll write about: privacy-first AI, on-device LLMs, and the craft of better conversations."
 tags: ["announcements", "privacy", "product"]
 draft: false

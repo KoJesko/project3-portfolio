@@ -4,7 +4,7 @@
     "title": "\"You Can Comply\"",
     "description": "I wanted to talk to the senator behind New York's AI companion law. I got thirty minutes with her staff.",
     "date": "2026-11-16",
-    "author": "Ari Kotler",
+    "author": "Ported from Intentioned.tech",
     "tags": [
       "compliance",
       "law",
@@ -17,7 +17,7 @@
     "title": "We're Restarting Development",
     "description": "Intentioned.tech is back in active development. Here is what that does and does not mean.",
     "date": "2026-11-16",
-    "author": "Ari Kotler",
+    "author": "Ported from Intentioned.tech",
     "tags": [
       "business",
       "safety",
@@ -31,7 +31,7 @@
     "title": "We're Pausing Development: Here's Why",
     "description": "Read this for Important Information Regarding Intentioned.tech",
     "date": "2026-09-15",
-    "author": "Ari Kotler",
+    "author": "Ported from Intentioned.tech",
     "tags": [
       "privacy",
       "safety",
@@ -44,7 +44,7 @@
     "title": "The Definitions Caught the Wrong Product: How Compliance Killed the \"Master Every Conversation\" Dream",
     "description": "We spent a day reading statutes instead of writing code. Here is what we found, and why we think the definitions are aimed at something we are not.",
     "date": "2026-08-28",
-    "author": "Ari Kotler",
+    "author": "Ported from Intentioned.tech",
     "tags": [
       "compliance",
       "child safety",
@@ -58,7 +58,7 @@
     "title": "Notices Regarding Unsubscribing from our Email List from Our Website and a Missing AI Disclaimer",
     "description": "We are aware of certain issues on the landing site which should be fixed soon",
     "date": "2026-07-01",
-    "author": "Ari Kotler",
+    "author": "Ported from Intentioned.tech",
     "tags": [
       "product",
       "clarification",
@@ -71,7 +71,7 @@
     "title": "Urgent Statement on Our Stance on Open-Source AI",
     "description": "Why local, open-weight AI is worth defending, and where Intentioned.tech stands on open-source AI policy.",
     "date": "2026-06-29",
-    "author": "Ari Kotler",
+    "author": "Ported from Intentioned.tech",
     "tags": [
       "policy",
       "local llama",
@@ -86,7 +86,7 @@
     "title": "Why your voice never leaves your device",
     "description": "Intentioned.tech could harvest more of your life than almost anything else you've installed. This is the architecture, and the argument, for why it doesn't.",
     "date": "2026-06-29",
-    "author": "Ari Kotler",
+    "author": "Ported from Intentioned.tech",
     "tags": [],
     "readingTime": "7 min read",
     "cover": "https://i.imgur.com/s97JZbh.png"
@@ -96,7 +96,7 @@
     "title": "GDPR by design: what 'delete my data' really means when there's no data",
     "description": "We already don't collect data, so why do we delete data?",
     "date": "2026-06-18",
-    "author": "Ari Kotler",
+    "author": "Ported from Intentioned.tech",
     "tags": [
       "privacy",
       "gdpr",
@@ -111,7 +111,7 @@
     "title": "Welcome to the Intentioned.tech Blog",
     "description": "Why we're starting a blog, and what we'll write about: privacy-first AI, on-device LLMs, and the craft of better conversations.",
     "date": "2026-06-17",
-    "author": "Ari Kotler",
+    "author": "Ported from Intentioned.tech",
     "tags": [
       "announcements",
       "privacy",

@@ -1,7 +1,7 @@
 ---
 title: "GDPR by design: what 'delete my data' really means when there's no data"
 date: 2026-06-18
-author: "Ari Kotler"
+author: "Ported from Intentioned.tech"
 description: "We already don't collect data, so why do we delete data?"
 tags: ["privacy", "gdpr", "europe"]
 cover: "https://upload.wikimedia.org/wikipedia/commons/2/29/European_Union_Flag_%284768764591%29.jpg"

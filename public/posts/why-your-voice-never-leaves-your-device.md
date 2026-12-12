@@ -1,7 +1,7 @@
 ---
 title: "Why your voice never leaves your device"
 date: 2026-06-29
-author: "Ari Kotler"
+author: "Ported from Intentioned.tech"
 description: "Intentioned.tech could harvest more of your life than almost anything else you've installed. This is the architecture, and the argument, for why it doesn't."
 tags: []
 cover: "https://i.imgur.com/s97JZbh.png"

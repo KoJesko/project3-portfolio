@@ -1,7 +1,7 @@
 ---
 title: "Urgent Statement on Our Stance on Open-Source AI"
 date: 2026-06-29
-author: "Ari Kotler"
+author: "Ported from Intentioned.tech"
 description: "Why local, open-weight AI is worth defending, and where Intentioned.tech stands on open-source AI policy."
 tags: ["policy", "local llama", "politics"]
 cover: "https://preview.redd.it/were-probably-going-to-need-that-soon-v0-a2scxop2vz9h1.jpg?width=1080&crop=smart&auto=webp&s=997c86e2252d79b84b6418ebe3a22e96f0b27852"
