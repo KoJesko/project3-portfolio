@@ -9,6 +9,8 @@ import GitHubRepos from './components/GitHubRepos';
 import Pride from './components/Pride';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import Blog from './blog/Blog';
+import { useLocation } from './router';
 import './App.css';
 
 const THEMES = ['sunset', 'dark', 'light'];
@@ -30,6 +32,8 @@ function loadYTApi() {
 }
 
 function App() {
+  const { path, search } = useLocation();
+  const onBlog = path === '/blog' || path.startsWith('/blog/');
   const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'sunset');
   const typedKeysRef = useRef('');
   const playerRef = useRef(null);
@@ -114,16 +118,22 @@ function App() {
 
   return (
     <div className="App app-shell">
-      <Navbar theme={theme} onToggleTheme={handleThemeToggle} />
+      <Navbar theme={theme} onToggleTheme={handleThemeToggle} onBlog={onBlog} />
       <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <GitHubRepos />
-        <Pride />
-        <Contact />
+        {onBlog ? (
+          <Blog path={path} search={search} />
+        ) : (
+          <>
+            <Hero />
+            <About />
+            <Skills />
+            <Experience />
+            <Projects />
+            <GitHubRepos />
+            <Pride />
+            <Contact />
+          </>
+        )}
       </main>
       <Footer />
 

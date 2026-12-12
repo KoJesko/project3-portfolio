@@ -1,0 +1,8 @@
+# Cloudflare Pages response headers.
+
+# The blog's author tool stays out of search engines (it also sets a robots meta tag).
+/blog/admin
+  X-Robots-Tag: noindex, nofollow
+
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
