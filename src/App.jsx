@@ -9,6 +9,9 @@ import GitHubRepos from './components/GitHubRepos';
 import Pride from './components/Pride';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import Blog from './blog/Blog';
+import { navigate, useLocation } from './router';
+import { legacyPostRedirect } from './blog/posts';
 import './App.css';
 
 const THEMES = ['sunset', 'dark', 'light'];
@@ -30,6 +33,13 @@ function loadYTApi() {
 }
 
 function App() {
+  const { path, search } = useLocation();
+  const onBlog = path === '/blog' || path.startsWith('/blog/');
+  const legacyTarget = legacyPostRedirect(path, search);
+
+  useEffect(() => {
+    if (legacyTarget) navigate(legacyTarget, { replace: true });
+  }, [legacyTarget]);
   const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'sunset');
   const typedKeysRef = useRef('');
   const playerRef = useRef(null);
@@ -114,16 +124,22 @@ function App() {
 
   return (
     <div className="App app-shell">
-      <Navbar theme={theme} onToggleTheme={handleThemeToggle} />
+      <Navbar theme={theme} onToggleTheme={handleThemeToggle} onBlog={onBlog} />
       <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <GitHubRepos />
-        <Pride />
-        <Contact />
+        {legacyTarget ? null : onBlog ? (
+          <Blog path={path} search={search} />
+        ) : (
+          <>
+            <Hero />
+            <About />
+            <Skills />
+            <Experience />
+            <Projects />
+            <GitHubRepos />
+            <Pride />
+            <Contact />
+          </>
+        )}
       </main>
       <Footer />
 

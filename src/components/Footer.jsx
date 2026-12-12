@@ -35,7 +35,7 @@ function Footer() {
           &copy; {new Date().getFullYear()} Ari Kotler (KoJesko). Built with React. Source
           {' '}<a href="https://github.com/KoJesko/project3-portfolio" target="_blank" rel="noopener noreferrer">on GitHub</a>.
         </p>
-        <a className="footer-top" href="#hero">Back to top</a>
+        <a className="footer-top" href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Back to top</a>
       </div>
     </footer>
   );

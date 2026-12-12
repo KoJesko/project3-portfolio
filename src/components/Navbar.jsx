@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from '../router';
 
 const navLinks = [
   { label: 'About', href: '#about' },
@@ -9,7 +10,10 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-function Navbar({ theme, onToggleTheme }) {
+function Navbar({ theme, onToggleTheme, onBlog }) {
+  // Section anchors live on the home page; from a blog page they need the path too.
+  const sectionHref = (hash) => (onBlog ? `/${hash}` : hash);
+
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleLinkClick = () => {
@@ -19,7 +23,7 @@ function Navbar({ theme, onToggleTheme }) {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <a href="#hero" className="navbar-logo">
+        <a href={sectionHref('#hero')} className="navbar-logo">
           AK<span className="accent">.</span>
         </a>
         <button
@@ -36,11 +40,16 @@ function Navbar({ theme, onToggleTheme }) {
         <ul className={`navbar-links ${menuOpen ? 'open' : ''}`}>
           {navLinks.map((link) => (
             <li key={link.label}>
-              <a href={link.href} onClick={handleLinkClick}>
+              <a href={sectionHref(link.href)} onClick={handleLinkClick}>
                 {link.label}
               </a>
             </li>
           ))}
+          <li>
+            <Link to="/blog" onClick={handleLinkClick} className={onBlog ? 'active' : undefined} aria-current={onBlog ? 'page' : undefined}>
+              Blog
+            </Link>
+          </li>
         </ul>
         <button
           type="button"
