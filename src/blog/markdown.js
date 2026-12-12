@@ -58,8 +58,11 @@ function inline(text) {
     return stash('<code>' + c + '</code>');
   });
 
-  // Images: ![alt](url "title")
-  text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g,
+  // Images: ![alt](url "title"). Alt, URL and title end up inside attributes,
+  // so they must not contain a placeholder: restoring one there would splice
+  // generated markup (with its quotes) into the attribute. The character
+  // classes below exclude the sentinels, so such input stays plain text.
+  text = text.replace(/!\[([^\]\uE000\uE001]*)\]\(([^)\s\uE000\uE001]+)(?:\s+"([^"\uE000\uE001]*)")?\)/g,
     function (_, alt, url, title) {
       const t = title ? ' title="' + title + '"' : '';
       return stash('<img src="' + safeUrl(url) + '" alt="' + alt + '"' + t + ' loading="lazy">');
@@ -67,7 +70,8 @@ function inline(text) {
 
   // Links: [text](url "title"). The label may hold image/code placeholders,
   // which is how [![badge](img)](link) works; it is emphasised before stashing.
-  text = text.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g,
+  // The URL and title exclude sentinels for the same reason as images.
+  text = text.replace(/\[([^\]]+)\]\(([^)\s\uE000\uE001]+)(?:\s+"([^"\uE000\uE001]*)")?\)/g,
     function (_, label, url, title) {
       const t = title ? ' title="' + title + '"' : '';
       const ext = /^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : '';

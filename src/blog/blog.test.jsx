@@ -41,6 +41,60 @@ describe('mdToHtml', () => {
     }
   });
 
+  test('placeholders never reach attributes (image or code inside a URL or alt)', () => {
+    for (const md of [
+      '[a](https://e.com/![x](https://e.com/y/onfocus=location=name/autofocus/))',
+      '[a](https://e.com/`q`)',
+      '![a `q` b](https://e.com/i.png)',
+    ]) {
+      const box = document.createElement('div');
+      box.innerHTML = mdToHtml(md);
+      for (const el of box.querySelectorAll('a, img')) {
+        expect([...el.attributes].map((a) => a.value).join(' ')).not.toMatch(/[<>]/);
+      }
+    }
+  });
+
+  // Randomised check of the core invariant: whatever the input, the only
+  // attributes that come out are the ones the renderer writes itself, and no
+  // attribute value contains markup. The generator nests images, links, code
+  // and emphasis, including inside URLs, alt text and labels, which is where
+  // splicing bugs live; it catches both earlier versions of this renderer.
+  test('generated nested Markdown never yields foreign attributes', () => {
+    const ALLOWED = new Set(['src', 'alt', 'title', 'loading', 'href', 'target', 'rel']);
+    const ATOMS = ['x', 'a b', '[', ']', '(', ')', '"', '/', 'onerror=alert', 'on/x=1', '_', '*', '#'];
+    let seed = 12345;
+    const rand = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+    const pick = (a) => a[rand(a.length)];
+    const url = (d) => pick(['https://e.com/', '/', 'z', 'javascript:'])
+      + (d > 0 && rand(3) === 0 ? gen(d - 1).replace(/\s/g, '') : pick(['y', 'x/onerror=location=name/', 'a_b_c', '']));
+    function gen(d) {
+      if (d <= 0) return pick(ATOMS);
+      switch (rand(8)) {
+        case 0: return `![${gen(d - 1)}](${url(d)})`;
+        case 1: return `[${gen(d - 1)}](${url(d)})`;
+        case 2: return `\`${pick(ATOMS)}\``;
+        case 3: return `*${gen(d - 1)}*`;
+        case 4: return `**${gen(d - 1)}**`;
+        case 5: return `${gen(d - 1)} ${gen(d - 1)}`;
+        case 6: return `${gen(d - 1)}${gen(d - 1)}`;
+        default: return pick(ATOMS);
+      }
+    }
+    for (let i = 0; i < 3000; i += 1) {
+      const md = gen(rand(5) + 1);
+      const box = document.createElement('div');
+      box.innerHTML = mdToHtml(md);
+      for (const el of box.querySelectorAll('*')) {
+        for (const a of el.attributes) {
+          if (!ALLOWED.has(a.name) || /[<>]/.test(a.value)) {
+            throw new Error(`input ${JSON.stringify(md)} produced ${a.name}="${a.value}" on <${el.tagName}>`);
+          }
+        }
+      }
+    }
+  });
+
   test('keeps badge links, URL underscores and emphasis in link text working', () => {
     const box = document.createElement('div');
     box.innerHTML = mdToHtml('[![CI](https://img.example/a_b_c.svg)](https://ci.example/x_y_z) and [**bold** link](/p)');
